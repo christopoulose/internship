@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ event.title }} | EventBook{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/event_detail.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="event-detail-container">
+
+    <div class="event-card">
+
+        <div class="event-header">
+            <h1>{{ event.title }}</h1>
+            <span class="badge">Upcoming</span>
+        </div>
+
+        <div class="event-meta">
+            <div>📍 <strong>Location:</strong> {{ event.location }}</div>
+            <div>📅 <strong>Date:</strong> {{ event.date }}</div>
+            <div>⏰ <strong>Time:</strong> {{ event.time }}</div>
+            <div>👥 <strong>Capacity:</strong> {{ event.capacity }}</div>
+        </div>
+
+        <div class="event-description">
+            <h3>About This Event</h3>
+            <p>{{ event.description }}</p>
+        </div>
+
+        <div class="event-actions">
+
+            {% if user.is_authenticated %}
+                {% if registered %}
+                    <button class="btn disabled">Already Registered</button>
+                {% else %}
+                    <a href="{% url 'book_event' event.id %}" class="btn primary">
+                        Book Now
+                    </a>
+                {% endif %}
+            {% else %}
+                <a href="{% url 'login' %}" class="btn primary">
+                    Login to Book
+                </a>
+            {% endif %}
+
+            <a href="{% url 'events' %}" class="btn outline">
+                ← Back to Events
+            </a>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

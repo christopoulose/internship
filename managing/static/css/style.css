@@ -1,0 +1,83 @@
+/* Full screen hero section */
+.home {
+    min-height: calc(100vh - 70px); /* header height compensation */
+    background-image: url("../img/event.webp");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Dark overlay for readability */
+.overlay {
+    background: rgba(0, 0, 0, 0.55);
+    padding: 60px 40px;
+    text-align: center;
+    color: white;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Text */
+.home h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+.home p {
+    font-size: 18px;
+    margin-bottom: 35px;
+    max-width: 600px;
+}
+
+/* Buttons */
+.actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    padding: 12px 28px;
+    background: #2c3e50;
+    color: white;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.btn.outline {
+    background: transparent;
+    border: 2px solid #2c3e50;
+    color: #2c3e50;
+}
+
+/* Light outline button for dark background */
+.btn.outline.light {
+    border-color: white;
+    color: white;
+}
+
+/* Hover effect */
+.btn:hover {
+    opacity: 0.9;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .home h1 {
+        font-size: 30px;
+    }
+
+    .home p {
+        font-size: 16px;
+    }
+}

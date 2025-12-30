@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}EventBook{% endblock %}</title>
+
+    <link rel="stylesheet" href="/static/css/base.css">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="header">
+    <div class="logo">
+    {% if user.is_authenticated %}
+            {% if user.is_superuser %}
+                <a href="{% url 'admin_dashboard' %}">EventBook</a>
+            {% else %}
+                <a href="{% url 'events' %}">EventBook</a>
+            {% endif %}
+        {% else %}
+            <a href="{% url 'index' %}">EventBook</a>
+        {% endif %}
+    </div>
+
+    <nav class="nav">
+        
+
+        {% if user.is_authenticated %}
+
+        {% if user.is_superuser %}
+            <a href="{% url 'admin_dashboard' %}">Dashboard</a>
+            <a href="{% url 'admin_registrations' %}" >View Registrations</a>
+
+        {% else %}
+            <a href="{% url 'my_registrations' %}">My Registrations</a>
+
+        {% endif %}
+
+        <span class="user">Hi, {{ user.username }}</span>
+        <a href="{% url 'logout' %}">Logout</a>
+
+        {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}">Login</a>
+            <a href="{% url 'register' %}">Register</a>
+        {% endif %}
+    </nav>
+
+</header>
+
+<!-- ===== MAIN CONTENT ===== -->
+<main class="content">
+    {% block content %}{% endblock %}
+</main>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+    <p>© 2025 EventBook. All rights reserved.</p>
+</footer>
+
+</body>
+</html>

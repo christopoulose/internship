@@ -1,0 +1,131 @@
+.my-reg-container {
+    max-width: 1200px;
+    margin: auto;
+    min-height: 100vh;
+
+    /* Image + white overlay */
+    background:
+        linear-gradient(
+            rgba(255, 255, 255, 0.95),
+            rgba(255, 255, 255, 0.95)
+        ),
+        url("/static/img/eve.jpeg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Header */
+.page-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+}
+
+.page-header p {
+    color: #666;
+}
+
+/* Grid */
+.reg-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 25px;
+}
+
+/* Card */
+.reg-card {
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+}
+
+.reg-card:hover {
+    transform: translateY(-6px);
+}
+
+/* Header */
+.reg-header {
+    padding: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reg-header h3 {
+    font-size: 18px;
+}
+
+.status {
+    background: #27ae60;
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Body */
+.reg-body {
+    padding: 0 20px 20px;
+    color: #555;
+    font-size: 14px;
+}
+
+.reg-body p {
+    margin-bottom: 6px;
+}
+
+.small {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Footer */
+.reg-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #eee;
+    text-align: right;
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.btn.primary {
+    background: #2c3e50;
+    color: white;
+}
+
+.btn.outline {
+    border: 2px solid #2c3e50;
+    color: #2c3e50;
+    background: transparent;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.empty-state h3 {
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    color: #666;
+    margin-bottom: 20px;
+}

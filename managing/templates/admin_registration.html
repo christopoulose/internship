@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block title %}Event Registrations | Admin{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/admin_registrations.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="admin-container">
+
+    <div class="admin-header">
+        <div>
+            <h1>Event Registrations</h1>
+            <p class="subtitle">Users registered for events</p>
+        </div>
+        <a href="{% url 'admin_dashboard' %}" class="btn outline">← Back</a>
+    </div>
+
+    {% if registrations %}
+    <div class="table-card">
+        <table class="admin-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Event</th>
+                    <th>Location</th>
+                    <th>Date</th>
+                    <th>Time</th>
+                    <th>Registered On</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for reg in registrations %}
+                <tr>
+                    <td>{{ reg.user.username }}</td>
+                    <td>{{ reg.event.title }}</td>
+                    <td>{{ reg.event.location }}</td>
+                    <td>{{ reg.event.date }}</td>
+                    <td>{{ reg.event.time }}</td>
+                    <td>{{ reg.registered_on|date:"d M Y, h:i A" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+        <p class="empty">No registrations found.</p>
+    {% endif %}
+
+</div>
+
+{% endblock %}

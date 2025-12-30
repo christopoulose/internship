@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Home | EventBook{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/style.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="home">
+    <div class="overlay">
+        <h1>Welcome to EventBook</h1>
+        <p>Discover and register for upcoming events easily.</p>
+
+        <div class="actions">
+            {% if not user.is_authenticated %}
+                <a href="{% url 'login' %}" class="btn">Login</a>
+                <a href="{% url 'register' %}" class="btn outline light">Register</a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}

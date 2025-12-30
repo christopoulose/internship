@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}My Registrations | EventBook{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="/static/css/my_registrations.css">
+{% endblock %}
+
+{% block content %}
+
+<div class="my-reg-container">
+
+    <div class="page-header">
+        <h1>My Event Registrations</h1>
+        <p>Events you have successfully registered for</p>
+    </div>
+
+    {% if registrations %}
+        <div class="reg-grid">
+            {% for reg in registrations %}
+            <div class="reg-card">
+
+                <div class="reg-header">
+                    <h3>{{ reg.event.title }}</h3>
+                    <span class="status">Registered</span>
+                </div>
+
+                <div class="reg-body">
+                    <p>📍 <strong>Location:</strong> {{ reg.event.location }}</p>
+                    <p>📅 <strong>Date:</strong> {{ reg.event.date }}</p>
+                    <p>⏰ <strong>Time:</strong> {{ reg.event.time }}</p>
+                    <p class="small">
+                        Registered on: {{ reg.registered_on|date:"d M Y, h:i A" }}
+                    </p>
+                </div>
+
+                <div class="reg-footer">
+                    <a href="{% url 'event_detail' reg.event.id %}" class="btn outline">
+                        View Event
+                    </a>
+                </div>
+
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <h3>No registrations yet</h3>
+            <p>You haven’t registered for any events.</p>
+            <a href="{% url 'events' %}" class="btn primary">
+                Browse Events
+            </a>
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}
